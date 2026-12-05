@@ -1,5 +1,32 @@
 [
   {
+    "id": "hexagon-2612.00345",
+    "title": "Classical capacity of quantum channels is extensively superadditive",
+    "authors": [
+      "Jinzhao Wang"
+    ],
+    "year": 2026,
+    "date": "2026-12-03",
+    "preprintYear": 2026,
+    "topics": [
+      "Quantum"
+    ],
+    "preprint": {
+      "name": "Hexagon",
+      "url": "https://hexagonmath.org/2612.00345v2"
+    },
+    "journal": null,
+    "status": "Preprint",
+    "summary": "Constructs pairs of quantum channels whose joint classical capacity exceeds the sum of their separate capacities by an amount that grows linearly with the number of qubits.",
+    "links": [
+      {
+        "label": "Lean certificate",
+        "url": "https://github.com/JWang226/Non-additivity-of-Classical-Capacities"
+      }
+    ],
+    "featured": true
+  },
+  {
     "id": "2610.06741",
     "title": "Free entropy and quantum minimum description length",
     "authors": [

@@ -136,6 +136,7 @@ function shell(title, current, body, description = site.description, route = '/'
 function paperLinks(p) {
   const all = [];
   if (p.arxiv) all.push({label:'arXiv',url:p.arxiv});
+  if (p.preprint) all.push({label:p.preprint.name,url:p.preprint.url});
   if (p.journal?.url) all.push({label:'Journal',url:p.journal.url});
   if (p.projectWebsite) all.push({label:'Project website',url:p.projectWebsite});
   for (const resource of p.links || []) {
@@ -148,7 +149,8 @@ function paperLinks(p) {
   return `<div class="paper-links">${[...new Map(all.map(l=>[l.url,l])).values()].map(l=>link(l.label,l.url)).join('')}</div>`;
 }
 function paper(p) {
-  return `<article class="paper" id="${esc(p.id)}" data-publication data-topics="${esc((p.topics||[]).join('|'))}"><div class="paper-topline">${(p.topics||[]).map(t=>`<span>${esc(t)}</span>`).join('')}<span>${esc(p.journal ? p.journal.name + (p.status === 'Accepted' ? ' · Accepted' : '') : (p.status || 'Preprint'))}</span></div><h3><a href="${esc(p.arxiv || p.journal?.url || '#'+p.id)}">${esc(p.title)}</a></h3><p class="authors">${(p.authors||[]).map(a=>a==='Jinzhao Wang'?'<strong>Jinzhao Wang</strong>':esc(a)).join(', ')}</p>${p.summary?`<p class="paper-summary">${esc(p.summary)}</p>`:''}${paperLinks(p)}</article>`;
+  const paperUrl = p.arxiv || p.preprint?.url || p.journal?.url || '#' + p.id;
+  return `<article class="paper" id="${esc(p.id)}" data-publication data-topics="${esc((p.topics||[]).join('|'))}"><div class="paper-topline">${(p.topics||[]).map(t=>`<span>${esc(t)}</span>`).join('')}<span>${esc(p.journal ? p.journal.name + (p.status === 'Accepted' ? ' · Accepted' : '') : (p.status || 'Preprint'))}</span></div><h3><a href="${esc(paperUrl)}">${esc(p.title)}</a></h3><p class="authors">${(p.authors||[]).map(a=>a==='Jinzhao Wang'?'<strong>Jinzhao Wang</strong>':esc(a)).join(', ')}</p>${p.summary?`<p class="paper-summary">${esc(p.summary)}</p>`:''}${paperLinks(p)}</article>`;
 }
 const pageHeading = title => `<div class="page-heading"><h1>${esc(title)}</h1></div>`;
 

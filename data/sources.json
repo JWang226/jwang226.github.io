@@ -24,6 +24,14 @@
   ],
   "publications": [
     {
+      "id": "hexagon-2612.00345",
+      "verifiedOn": "2026-12-04",
+      "sources": [
+        "https://hexagonmath.org/2612.00345v2",
+        "https://github.com/JWang226/Non-additivity-of-Classical-Capacities"
+      ]
+    },
+    {
       "id": "2610.06741",
       "sources": [
         "https://arxiv.org/abs/2610.06741",
