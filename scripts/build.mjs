@@ -207,14 +207,27 @@ function researchWriting(topic) {
   if (!writing.length) return '';
   return `<h3 class="eyebrow related-heading">Selected writing</h3><div class="related-writing">${writing.map(p=>`<article class="research-writing"><p class="research-writing-meta">${esc(p.publication)} · ${esc(dateLabel(p.date))}</p><h4>${link(p.title,p.url)}</h4><p class="research-writing-credit">${esc(p.kind||'Article')}</p><p class="research-writing-summary">${esc(p.description)}</p>${link('Read on '+p.publication,p.url,'text-link')}</article>`).join('')}</div>`;
 }
+
+const diffusionModel = `
+  <h3 class="eyebrow related-heading">Models</h3>
+  <article class="research-writing">
+    <h4>ZAYA1.5-8B-Diffusion</h4>
+    <p class="research-writing-summary">I helped develop this diffusion language model at Zyphra. It drafts blocks of tokens in parallel and verifies them autoregressively.</p>
+    <div class="paper-links">
+      ${link('Zyphra release', 'https://zyphra.com/our-work/zaya1.5-8b-diffusion?from=models')}
+      ${link('Hugging Face model card', 'https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion')}
+    </div>
+  </article>`;
+
 function researchSection(topic) {
   const {summary, tags} = researchCopy[topic];
   const selected = highlightedPublications(topic);
   const writing = researchWriting(topic);
+  const model = topic === 'AI' ? diffusionModel : '';
   const highlights = selected.length ? `
     <h3 class="eyebrow related-heading">Highlights</h3>
     <div class="related-papers">${selected.map(p => `<a href="/publications/#${esc(p.id)}">${esc(p.title)}</a>`).join('')}</div>` : '';
-  const note = !highlights && !writing ? '<p class="research-note">Papers and project links will appear here when available.</p>' : '';
+  const note = !highlights && !writing && !model ? '<p class="research-note">Papers and project links will appear here when available.</p>' : '';
   return `
   <section class="research-detail" id="${ids[topic]}">
     <div class="research-detail-intro">
@@ -225,7 +238,7 @@ function researchSection(topic) {
       </div>
       ${visual(topic)}
     </div>
-    ${highlights}${writing}${note}
+    ${highlights}${model}${writing}${note}
   </section>`;
 }
 

@@ -1,5 +1,25 @@
 [
   {
+    "id": "2612.14552",
+    "title": "Optimal compression for remote qubit gates",
+    "authors": [
+      "Yuxiang Yang",
+      "Jinzhao Wang"
+    ],
+    "year": 2026,
+    "date": "2026-12-09",
+    "preprintYear": 2026,
+    "topics": [
+      "Quantum"
+    ],
+    "arxiv": "https://arxiv.org/abs/2612.14552",
+    "journal": null,
+    "status": "Preprint",
+    "summary": "Determines the minimum leading-order communication cost for remotely applying an unknown qubit gate many times, with and without communication between queries.",
+    "links": [],
+    "featured": true
+  },
+  {
     "id": "hexagon-2612.00345",
     "title": "Classical capacity of quantum channels is extensively superadditive",
     "authors": [
