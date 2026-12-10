@@ -40,9 +40,9 @@ export function networkFrame(elapsed) {
 }
 
 function mountNetwork(network) {
-  const button = network.closest('.animation-toggle');
-  const card = button.closest('.research-card');
-  const hoverTarget = card || button;
+  const illustration = network.closest('.research-visual');
+  const card = illustration.closest('.research-card');
+  const hoverTarget = card || illustration;
   const cardLink = card?.querySelector('.research-card-link');
   const nodes = Array.from(network.querySelectorAll('.network-node'),element => ({element,layer:Number(element.dataset.layer),index:Number(element.dataset.index)}));
   const cursors = Array.from(network.querySelectorAll('.network-cursor'),element => {
@@ -56,7 +56,7 @@ function mountNetwork(network) {
   let visible = true, frame = null, previousTime = null, elapsed = 0;
   function active() {
     return visible && !document.hidden && !reducedMotion.matches &&
-      (button.classList.contains('is-animating') || (finePointer.matches &&
+      (illustration.classList.contains('is-animating') || (finePointer.matches &&
         (hoverTarget.matches(':hover') || cardLink?.matches(':focus-visible'))));
   }
   function draw() {
@@ -93,8 +93,8 @@ function mountNetwork(network) {
   hoverTarget.addEventListener('pointerleave',sync);
   hoverTarget.addEventListener('focusin',sync);
   hoverTarget.addEventListener('focusout',() => queueMicrotask(sync));
-  new MutationObserver(sync).observe(button,{attributes:true,attributeFilter:['class']});
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); },{threshold:.05}).observe(button);
+  new MutationObserver(sync).observe(illustration,{attributes:true,attributeFilter:['class']});
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); },{threshold:.05}).observe(illustration);
   reducedMotion.addEventListener('change',sync);
   finePointer.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);

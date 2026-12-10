@@ -20,9 +20,9 @@ export function projectBloch(vector) {
   return {x:145+RADIUS*vector[0],y:100+RADIUS*vector[1],depth:vector[2]};
 }
 function mountBloch(state) {
-  const button = state.closest('.animation-toggle');
-  const card = button.closest('.research-card');
-  const hoverTarget = card || button;
+  const illustration = state.closest('.research-visual');
+  const card = illustration.closest('.research-card');
+  const hoverTarget = card || illustration;
   const cardLink = card?.querySelector('.research-card-link');
   const dot = state.querySelector('.quantum-dot');
   const arrow = state.querySelector('.quantum-vector');
@@ -65,7 +65,7 @@ function mountBloch(state) {
   }
   function active() {
     return visible && !document.hidden && !reducedMotion.matches &&
-      (button.classList.contains('is-animating') || (finePointer.matches &&
+      (illustration.classList.contains('is-animating') || (finePointer.matches &&
         (hoverTarget.matches(':hover') || cardLink?.matches(':focus-visible'))));
   }
   function draw() {
@@ -108,8 +108,8 @@ function mountBloch(state) {
   hoverTarget.addEventListener('pointerleave',sync);
   hoverTarget.addEventListener('focusin',sync);
   hoverTarget.addEventListener('focusout',() => queueMicrotask(sync));
-  new MutationObserver(sync).observe(button,{attributes:true,attributeFilter:['class']});
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); },{threshold:.05}).observe(button);
+  new MutationObserver(sync).observe(illustration,{attributes:true,attributeFilter:['class']});
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); },{threshold:.05}).observe(illustration);
   reducedMotion.addEventListener('change',sync);
   finePointer.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);

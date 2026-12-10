@@ -94,15 +94,16 @@ window.addEventListener('afterprint', () => {
   presentationPrintState = undefined;
 });
 
-// Phone illustrations play automatically; desktop keeps hover and keyboard controls.
-const illustrations = [...document.querySelectorAll('.animation-toggle')];
+// Visible illustrations autoplay on phones. Standalone Research illustrations also have desktop controls.
+const illustrations = document.querySelectorAll('.research-visual');
+const illustrationControls = document.querySelectorAll('.animation-toggle');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
 const mobileMotion = window.matchMedia('(max-width:760px), (max-width:950px) and (max-height:500px), (hover:none), (pointer:coarse)');
 const illustrationVisibility = new WeakMap();
 let selectedIllustration = null;
 function syncIllustrationMotion() {
   const interactive = !mobileMotion.matches && !reducedMotion.matches;
-  illustrations.forEach(illustration => {
+  illustrationControls.forEach(illustration => {
     illustration.setAttribute('role',interactive?'button':'img');
     illustration.setAttribute('aria-label',`${interactive?'Animate ':''}${illustration.dataset.illustrationName} illustration`);
     if (interactive) {
@@ -112,12 +113,14 @@ function syncIllustrationMotion() {
       illustration.removeAttribute('tabindex');
       illustration.removeAttribute('aria-pressed');
     }
+  });
+  illustrations.forEach(illustration => {
     const playing = !reducedMotion.matches && !document.hidden &&
       (mobileMotion.matches?illustrationVisibility.get(illustration)===true:selectedIllustration===illustration);
     illustration.classList.toggle('is-animating',playing);
   });
 }
-illustrations.forEach(illustration => {
+illustrationControls.forEach(illustration => {
   illustration.addEventListener('click',() => {
     if (mobileMotion.matches || reducedMotion.matches) return;
     selectedIllustration = selectedIllustration===illustration?null:illustration;

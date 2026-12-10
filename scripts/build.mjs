@@ -22,7 +22,7 @@ const link = (label, url, cls = '') => `<a class="${cls}" href="${esc(url)}">${e
 const dateLabel = date => new Intl.DateTimeFormat('en', {month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date));
 const topics = ['AI', 'Quantum', 'Gravity'];
 const ids = {'AI':'ai-llm', Quantum:'quantum', Gravity:'gravity'};
-function visual(topic) {
+function visual(topic, { linked = false } = {}) {
   let art = '';
   if (topic === 'AI') {
     let wires = '', cursors = '', nodes = '';
@@ -70,7 +70,10 @@ function visual(topic) {
     const edge = [Math.atan(.22),Math.atan(.22)+Math.PI].map(angle=>`<path d="${meridian(angle,3)}"/>`).join('');
     art = `<path class="gravity-sheet" d="M13 15.16H229L277 64.84H61Z"/><g class="gravity-meridians">${meridians}</g><g class="gravity-contours">${rings}</g><g class="gravity-silhouette">${edge}</g><path class="gravity-throat-halo" d="${ring(1)}"/><path class="gravity-throat" d="${ring(1)}"/>${pairs}`;
   }
-  return `<div class="research-visual animation-toggle" data-illustration-name="${esc(topic)}" role="img" aria-label="${esc(topic)} illustration"><svg class="research-art" viewBox="0 0 290 205" aria-hidden="true" fill="none" stroke="#999484" stroke-width=".85"><g>${art}</g></svg></div>`;
+  const container = linked
+    ? 'class="research-visual" aria-hidden="true"'
+    : `class="research-visual animation-toggle" data-illustration-name="${esc(topic)}" role="img" aria-label="${esc(topic)} illustration"`;
+  return `<div ${container}><svg class="research-art" viewBox="0 0 290 205" aria-hidden="true" fill="none" stroke="#999484" stroke-width=".85"><g>${art}</g></svg></div>`;
 }
 
 function shell(title, current, body, description = site.description, route = '/') {
@@ -156,9 +159,19 @@ const pageHeading = title => `<div class="page-heading"><h1>${esc(title)}</h1></
 
 const researchCards = topics.map(topic => `
   <li class="research-card">
-    <a class="research-card-link" href="/research/#${ids[topic]}">${esc(topic)}</a>
-    ${visual(topic)}
+    <a class="research-card-link" href="/research/#${ids[topic]}">
+      <span class="research-card-label">${esc(topic)}</span>
+      ${visual(topic, { linked: true })}
+    </a>
   </li>`).join('');
+
+const diffusionModel = {
+  id: 'zaya1-5-8b-diffusion',
+  title: 'ZAYA1.5-8B-Diffusion',
+  year: 2026,
+  release: 'https://zyphra.com/our-work/zaya1.5-8b-diffusion?from=models',
+  modelCard: 'https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion'
+};
 
 const recentPapers = publications.filter(p => p.featured).map(p => `
   <li><time datetime="${p.year}">${p.year}</time><a href="/publications/#${esc(p.id)}">${esc(p.title)}</a></li>`).join('');
@@ -173,12 +186,15 @@ const home = `
     <h2 id="research-heading">Research</h2>
     <ul class="research-links">${researchCards}</ul>
   </section>
-  <section class="publications" aria-labelledby="publications-heading">
+  <section class="recent-works" aria-labelledby="publications-heading">
     <div class="section-heading">
-      <h2 id="publications-heading">Recent publications</h2>
+      <h2 id="publications-heading">Recent works</h2>
       <a href="/publications/">All publications</a>
     </div>
-    <ul class="paper-list">${recentPapers}</ul>
+    <ul class="work-list">
+      <li><time datetime="${diffusionModel.year}">${diffusionModel.year}</time><a href="/research/#${esc(diffusionModel.id)}">${esc(diffusionModel.title)} <small>· Zyphra model</small></a></li>
+      ${recentPapers}
+    </ul>
   </section>`;
 
 const researchCopy = {
@@ -208,14 +224,14 @@ function researchWriting(topic) {
   return `<h3 class="eyebrow related-heading">Selected writing</h3><div class="related-writing">${writing.map(p=>`<article class="research-writing"><p class="research-writing-meta">${esc(p.publication)} · ${esc(dateLabel(p.date))}</p><h4>${link(p.title,p.url)}</h4><p class="research-writing-credit">${esc(p.kind||'Article')}</p><p class="research-writing-summary">${esc(p.description)}</p>${link('Read on '+p.publication,p.url,'text-link')}</article>`).join('')}</div>`;
 }
 
-const diffusionModel = `
+const modelHighlight = `
   <h3 class="eyebrow related-heading">Models</h3>
-  <article class="research-writing">
-    <h4>ZAYA1.5-8B-Diffusion</h4>
+  <article class="research-writing" id="${esc(diffusionModel.id)}">
+    <h4>${esc(diffusionModel.title)}</h4>
     <p class="research-writing-summary">I helped develop this diffusion language model at Zyphra. It drafts blocks of tokens in parallel and verifies them autoregressively.</p>
     <div class="paper-links">
-      ${link('Zyphra release', 'https://zyphra.com/our-work/zaya1.5-8b-diffusion?from=models')}
-      ${link('Hugging Face model card', 'https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion')}
+      ${link('Zyphra release', diffusionModel.release)}
+      ${link('Hugging Face model card', diffusionModel.modelCard)}
     </div>
   </article>`;
 
@@ -223,7 +239,7 @@ function researchSection(topic) {
   const {summary, tags} = researchCopy[topic];
   const selected = highlightedPublications(topic);
   const writing = researchWriting(topic);
-  const model = topic === 'AI' ? diffusionModel : '';
+  const model = topic === 'AI' ? modelHighlight : '';
   const highlights = selected.length ? `
     <h3 class="eyebrow related-heading">Highlights</h3>
     <div class="related-papers">${selected.map(p => `<a href="/publications/#${esc(p.id)}">${esc(p.title)}</a>`).join('')}</div>` : '';
