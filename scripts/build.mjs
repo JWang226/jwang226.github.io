@@ -180,7 +180,7 @@ const home = `
   <div class="intro">
     <h1>${esc(site.name)}</h1>
     <p>I’m a research scientist at <a href="${esc(site.affiliationUrl)}">${esc(site.affiliation)}</a> working on AI and large language models. I’m also a theoretical physicist working on quantum information.</p>
-    <p class="background">Previously at Stanford. PhD from ETH Zürich. Studied theoretical physics at Imperial College London and Cambridge.</p>
+    <p class="background">Previously at Stanford. PhD from ETH Zürich. Studied theoretical physics at Imperial College London and the University of Cambridge.</p>
   </div>
   <section class="research" aria-labelledby="research-heading">
     <h2 id="research-heading">Research</h2>
