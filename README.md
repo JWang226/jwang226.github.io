@@ -31,6 +31,12 @@ After layout changes, check all five pages at 320, 360, 390, and 430 pixels wide
 
 The CV page groups presentations into collapsible years, with the newest year expanded by default. Year links open their target group. **Print / Save PDF** includes every year and restores the screen’s expanded groups afterward. The online CV excludes phone numbers and referee contact details. Update it in `scripts/build.mjs` when experience changes.
 
+### Host a Hexagon preprint
+
+Place the original versioned PDF in `content/papers/`. In `data/publications.json`, keep the paper's stable ID across revisions. Use the first public date for `date` and plain text for the full `abstract`. In `preprint`, set `name`, the versioned source `url`, `reportNumber` (e.g. `hexagon:2612.00345v2`), the `pdf` filename and the CC BY 4.0 `license` URL. Record the source and PDF URLs in `data/sources.json`.
+
+The build publishes the abstract and PDF together under `/publications/<id>/`. It generates Google Scholar citation tags on the individual paper page and includes that page in the sitemap. Run `npm run build` and `npm run check` before publishing.
+
 ### Add a blog post
 
 Create `content/blog/your-post-slug.md`. The filename, without `.md`, becomes the post's URL slug. Start with front matter:

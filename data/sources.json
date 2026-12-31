@@ -24,6 +24,38 @@
   ],
   "publications": [
     {
+      "id": "hexagon-2612.02176",
+      "verifiedOn": "2026-12-30",
+      "sources": [
+        "https://hexagonmath.org/2612.02176v1",
+        "https://hexagonmath.org/pdf/2612.02176v1"
+      ]
+    },
+    {
+      "id": "hexagon-2612.01876",
+      "verifiedOn": "2026-12-30",
+      "sources": [
+        "https://hexagonmath.org/2612.01876v1",
+        "https://hexagonmath.org/pdf/2612.01876v1"
+      ]
+    },
+    {
+      "id": "hexagon-2612.01559",
+      "verifiedOn": "2026-12-30",
+      "sources": [
+        "https://hexagonmath.org/2612.01559v1",
+        "https://hexagonmath.org/pdf/2612.01559v1"
+      ]
+    },
+    {
+      "id": "hexagon-2612.01377",
+      "verifiedOn": "2026-12-30",
+      "sources": [
+        "https://hexagonmath.org/2612.01377v1",
+        "https://hexagonmath.org/pdf/2612.01377v1"
+      ]
+    },
+    {
       "id": "2612.14552",
       "verifiedOn": "2026-12-10",
       "sources": [
@@ -32,9 +64,10 @@
     },
     {
       "id": "hexagon-2612.00345",
-      "verifiedOn": "2026-12-04",
+      "verifiedOn": "2026-12-30",
       "sources": [
         "https://hexagonmath.org/2612.00345v2",
+        "https://hexagonmath.org/pdf/2612.00345v2",
         "https://github.com/JWang226/Non-additivity-of-Classical-Capacities"
       ]
     },

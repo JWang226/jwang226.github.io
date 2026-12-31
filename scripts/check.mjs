@@ -38,6 +38,29 @@ const home=htmlByFile.get(path.join(root,'index.html'));
 for(const id of ['ai-llm','quantum','gravity']) assert(home.includes('/research/#'+id),`Home must showcase ${id}`);
 const cv=htmlByFile.get(path.join(root,'cv/index.html'));
 const site=JSON.parse(await readFile('data/site.json','utf8'));
+const catalog=htmlByFile.get(path.join(root,'publications/index.html'));
+const sitemap=await readFile(path.join(root,'sitemap.xml'),'utf8');
+const escapeHTML = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+for (const p of papers.filter(p => p.preprint?.pdf)) {
+  const {pdf, reportNumber, license, name} = p.preprint;
+  assert(/^[\w.-]+\.pdf$/.test(pdf) && reportNumber && license && p.abstract, `Incomplete preprint: ${p.id}`);
+  const route = `/publications/${p.id}/`;
+  const url = site.url + route;
+  const html = htmlByFile.get(path.join(root, route, 'index.html'));
+  assert(html && catalog.includes(`href="${route}"`) && catalog.includes(`href="${route}${pdf}"`), `Unlinked paper: ${p.id}`);
+  assert(sitemap.includes(`<loc>${url}</loc>`) && html.includes(`<link rel="canonical" href="${url}">`), `Missing canonical URL: ${p.id}`);
+  assert(html.includes(`<p>${escapeHTML(p.abstract)}</p>`), `Missing visible abstract: ${p.id}`);
+  const fields = [...html.matchAll(/<meta name="citation_(\w+)" content="([^"]*)">/g)];
+  const values = key => fields.filter(m => m[1]===key).map(m => m[2]);
+  assert.deepEqual(values('author'), p.authors.map(escapeHTML), `Check authors: ${p.id}`);
+  for (const [key, value] of Object.entries({
+    title:p.title, publication_date:p.date.replaceAll('-','/'), technical_report_institution:name,
+    technical_report_number:reportNumber, abstract_html_url:url, pdf_url:url+pdf
+  })) assert.deepEqual(values(key), [escapeHTML(value)], `Check citation_${key} for ${p.id}`);
+  const bytes = await readFile(path.join(root,route,pdf));
+  assert(bytes.subarray(0,5).toString()==='%PDF-' && bytes.length < 5_000_000, `Check PDF format and size: ${pdf}`);
+  assert(bytes.equals(await readFile(path.join('content/papers',pdf))), `PDF differs from original: ${pdf}`);
+}
 assert(!/tel:|mailto:|Take-Home|residency interview|References</i.test(cv.replaceAll('mailto:'+site.email,'')),'Private CV details must not be published');
 const presentations=JSON.parse(await readFile('data/presentations.json','utf8'));
 const talks=JSON.parse(await readFile('data/talks.json','utf8'));

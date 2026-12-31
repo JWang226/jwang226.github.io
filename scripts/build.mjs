@@ -11,6 +11,9 @@ const networkVersion = createHash('sha256').update(await readFile('assets/neural
 const blochVersion = createHash('sha256').update(await readFile('assets/bloch-drift.js')).digest('hex').slice(0, 10);
 const scriptVersion = createHash('sha256').update(await readFile('assets/site.js')).digest('hex').slice(0, 10);
 const publications = (await json('data/publications.json', [])).sort((a,b) => b.year - a.year || (b.date || '').localeCompare(a.date || ''));
+const hostedPapers = publications.filter(p => p.preprint?.pdf);
+const paperRoute = p => `/publications/${p.id}/`;
+const paperPdf = p => paperRoute(p) + p.preprint.pdf;
 const talks = await json('data/talks.json', []);
 const presentations = (await json('data/presentations.json', [])).sort((a,b) => b.year - a.year || b.month - a.month);
 const talkByUrl = new Map(talks.map(t => [t.url,t]));
@@ -76,7 +79,7 @@ function visual(topic, { linked = false } = {}) {
   return `<div ${container}><svg class="research-art" viewBox="0 0 290 205" aria-hidden="true" fill="none" stroke="#999484" stroke-width=".85"><g>${art}</g></svg></div>`;
 }
 
-function shell(title, current, body, description = site.description, route = '/') {
+function shell(title, current, body, description = site.description, route = '/', head = '') {
   const nav = [['Home','/'],['Research','/research/'],['Publications','/publications/'],['Blog','/blog/'],['CV','/cv/']];
   const profiles = [['Google Scholar',site.scholar],['arXiv',site.arxiv],['GitHub',site.github],['LinkedIn',site.linkedin],['X',site.x],['Email','mailto:'+site.email]];
   const pageTitle = current === 'Home' ? `${site.name} — AI, Quantum & Gravity` : `${title} — ${site.name}`;
@@ -97,7 +100,7 @@ function shell(title, current, body, description = site.description, route = '/'
       if (localStorage.getItem('site-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <link rel="canonical" href="${esc(canonical)}">
+  <link rel="canonical" href="${esc(canonical)}">${head}
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(current === 'Home' ? site.name : pageTitle)}">
   <meta property="og:description" content="${esc(description)}">
@@ -138,6 +141,7 @@ function shell(title, current, body, description = site.description, route = '/'
 
 function paperLinks(p) {
   const all = [];
+  if (p.preprint?.pdf) all.push({label:'PDF',url:paperPdf(p)});
   if (p.arxiv) all.push({label:'arXiv',url:p.arxiv});
   if (p.preprint) all.push({label:p.preprint.name,url:p.preprint.url});
   if (p.journal?.url) all.push({label:'Journal',url:p.journal.url});
@@ -152,8 +156,39 @@ function paperLinks(p) {
   return `<div class="paper-links">${[...new Map(all.map(l=>[l.url,l])).values()].map(l=>link(l.label,l.url)).join('')}</div>`;
 }
 function paper(p) {
-  const paperUrl = p.arxiv || p.preprint?.url || p.journal?.url || '#' + p.id;
+  const paperUrl = p.preprint?.pdf ? paperRoute(p) : p.arxiv || p.preprint?.url || p.journal?.url || '#' + p.id;
   return `<article class="paper" id="${esc(p.id)}" data-publication data-topics="${esc((p.topics||[]).join('|'))}"><div class="paper-topline">${(p.topics||[]).map(t=>`<span>${esc(t)}</span>`).join('')}<span>${esc(p.journal ? p.journal.name + (p.status === 'Accepted' ? ' · Accepted' : '') : (p.status || 'Preprint'))}</span></div><h3><a href="${esc(paperUrl)}">${esc(p.title)}</a></h3><p class="authors">${(p.authors||[]).map(a=>a==='Jinzhao Wang'?'<strong>Jinzhao Wang</strong>':esc(a)).join(', ')}</p>${p.summary?`<p class="paper-summary">${esc(p.summary)}</p>`:''}${paperLinks(p)}</article>`;
+}
+
+function paperPage(p) {
+  const { preprint } = p;
+  const citation = (name, value) => `\n  <meta name="citation_${name}" content="${esc(value)}">`;
+  const head = [
+    citation('title', p.title),
+    ...p.authors.map(author => citation('author', author)),
+    citation('publication_date', p.date.replaceAll('-', '/')),
+    citation('technical_report_institution', preprint.name),
+    citation('technical_report_number', preprint.reportNumber),
+    citation('language', 'en'),
+    citation('abstract', p.abstract),
+    citation('abstract_html_url', site.url + paperRoute(p)),
+    citation('pdf_url', site.url + paperPdf(p))
+  ].join('');
+  const body = `<article class="preprint">
+    <a class="back-link" href="/publications/#${esc(p.id)}">← All publications</a>
+    <header class="article-heading">
+      <p class="eyebrow">Preprint · First posted <time datetime="${esc(p.date)}">${dateLabel(p.date)}</time></p>
+      <h1>${esc(p.title)}</h1>
+      <p>${p.authors.map(esc).join(', ')}</p>
+      ${paperLinks(p)}
+    </header>
+    <section class="prose" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>${esc(p.abstract)}</p>
+    </section>
+    <p class="source-note"><a href="${esc(preprint.url)}">${esc(preprint.reportNumber)}</a> · <a rel="license" href="${esc(preprint.license)}">CC BY 4.0</a></p>
+  </article>`;
+  return shell(p.title, 'Publications', body, p.summary, paperRoute(p), head);
 }
 const pageHeading = title => `<div class="page-heading"><h1>${esc(title)}</h1></div>`;
 
@@ -298,12 +333,17 @@ const output = async (file, html) => {await mkdir(path.dirname('dist/'+file),{re
 await output('index.html',shell('Home','Home',home));
 await output('research/index.html',shell('Research','Research',research,undefined,'/research/'));
 await output('publications/index.html',shell('Publications','Publications',publicationPage,undefined,'/publications/'));
+for (const p of hostedPapers) {
+  await output(`publications/${p.id}/index.html`, paperPage(p));
+  await cp(path.join('content/papers', p.preprint.pdf), path.join('dist', paperPdf(p)));
+}
 await output('blog/index.html',shell('Blog','Blog',blog,undefined,'/blog/'));
 await output('cv/index.html',shell('CV','CV',cv,undefined,'/cv/'));
 for(const p of localPosts) await output(`blog/${p.slug}/index.html`,shell(p.title,'Blog',`<article class="wrap article-wrap"><a class="back-link" href="/blog/">Back to Blog</a><header class="article-heading"><p class="eyebrow">${esc(dateLabel(p.date))} · RESEARCH NOTES</p><h1>${esc(p.title)}</h1><p class="page-deck">${esc(p.description)}</p></header><div class="prose">${p.html}</div></article>`,p.description,`/blog/${p.slug}/`));
 await output('404.html',shell('Page not found','',`<section class="wrap error-page"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page could not be found.</p><a href="/">Back to home</a></section>`));
 await output('.nojekyll','');
 await output('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-await output('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/research/','/publications/','/blog/','/cv/',...localPosts.map(p=>'/blog/'+p.slug+'/')].map(p=>`<url><loc>${site.url}${p}</loc></url>`).join('')}</urlset>`);
+const routes = ['/','/research/','/publications/','/blog/','/cv/',...hostedPapers.map(paperRoute),...localPosts.map(p=>'/blog/'+p.slug+'/')];
+await output('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(p=>`<url><loc>${site.url}${p}</loc></url>`).join('')}</urlset>`);
 await output('feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jinzhao Wang — The lab book</title><link>${site.url}/blog/</link><description>Notes on AI, quantum information, and gravity.</description>${posts.map(p=>`<item><title>${esc(p.title)}</title><link>${esc(p.url || site.url+'/blog/'+p.slug+'/')}</link><guid>${esc(p.url || site.url+'/blog/'+p.slug+'/')}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('')}</channel></rss>`);
-console.log(`Built 5 pages, ${publications.length} publications, and ${posts.length} blog entries into dist/.`);
+console.log(`Built ${routes.length} pages, ${publications.length} publications, and ${posts.length} blog entries into dist/.`);

@@ -1,5 +1,109 @@
 [
   {
+    "id": "hexagon-2612.02176",
+    "title": "Noncomputability of quantum, private and classical capacities",
+    "authors": [
+      "Jinzhao Wang"
+    ],
+    "year": 2026,
+    "date": "2026-12-15",
+    "preprintYear": 2026,
+    "topics": [
+      "Quantum"
+    ],
+    "preprint": {
+      "name": "Hexagon",
+      "url": "https://hexagonmath.org/2612.02176v1",
+      "reportNumber": "hexagon:2612.02176v1",
+      "pdf": "2612.02176v1.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "journal": null,
+    "status": "Preprint",
+    "summary": "Shows that estimating a channel’s quantum, private or classical capacity to fixed accuracy is computationally equivalent to solving the halting problem.",
+    "abstract": "Estimating the quantum, private or classical capacity of a memoryless quantum channel is Turing equivalent to the halting problem, even at fixed additive accuracy on real rational Choi matrices. The three block rates can agree to any prescribed tolerance at every length yet fall arbitrarily far below their capacities up to any computable cutoff. We encode permutations by Bell pairs across channel uses and recover a matching from arbitrary entangled inputs. The resulting bounds on minimum output entropy also rule out fixed-accuracy estimation of the classical strong converse exponent above capacity.",
+    "links": [],
+    "featured": false
+  },
+  {
+    "id": "hexagon-2612.01876",
+    "title": "Undecidability of positive quantum capacity",
+    "authors": [
+      "Jinzhao Wang"
+    ],
+    "year": 2026,
+    "date": "2026-12-14",
+    "preprintYear": 2026,
+    "topics": [
+      "Quantum"
+    ],
+    "preprint": {
+      "name": "Hexagon",
+      "url": "https://hexagonmath.org/2612.01876v1",
+      "reportNumber": "hexagon:2612.01876v1",
+      "pdf": "2612.01876v1.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "journal": null,
+    "status": "Preprint",
+    "summary": "Proves that no algorithm can decide in general whether a quantum channel has positive quantum capacity or positive private classical capacity.",
+    "abstract": "It is proved that no algorithm can decide whether a finite-dimensional memoryless channel has positive quantum capacity, even given its exact Choi matrix with real rational entries. The same holds for private classical capacity. Fix any computable rule for choosing a cutoff from the channel description. Both problems remain undecidable even if the optimized coherent and private information vanish at every blocklength up to that cutoff. The proof reduces the halting problem to both capacity problems by encoding the two-player games of MIP* = RE in a comparison of classical-input quantum-output channels in the presence of a quantum memory.",
+    "links": [],
+    "featured": false
+  },
+  {
+    "id": "hexagon-2612.01559",
+    "title": "Arbitrarily delayed violations of additivity of classical capacity",
+    "authors": [
+      "Jinzhao Wang"
+    ],
+    "year": 2026,
+    "date": "2026-12-13",
+    "preprintYear": 2026,
+    "topics": [
+      "Quantum"
+    ],
+    "preprint": {
+      "name": "Hexagon",
+      "url": "https://hexagonmath.org/2612.01559v1",
+      "reportNumber": "hexagon:2612.01559v1",
+      "pdf": "2612.01559v1.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "journal": null,
+    "status": "Preprint",
+    "summary": "Constructs channels for which entanglement offers no advantage through any prescribed number of uses, then yields an arbitrarily large gain per use at every longer blocklength.",
+    "abstract": "Given any positive integers N and g, we construct a quantum channel for which product inputs maximize the Holevo information through N parallel uses. At every longer blocklength, however, entangled inputs can exceed the one-use maximum by more than g bits per use. The minimum output Rényi entropy per use also stays constant through N uses. At every longer blocklength it lies more than g bits below its one-use value, simultaneously for all orders from zero to an absolute constant greater than one. For comparison, we construct a second channel that has the same optimized Holevo information per use through N uses and keeps that rate at every length. Their classical capacities thus differ by more than g bits per use. Both channels are mixtures of unitary conjugations on the same O(gN²) qubits. Applying either channel twice in succession sends every input to the maximally mixed state.",
+    "links": [],
+    "featured": false
+  },
+  {
+    "id": "hexagon-2612.01377",
+    "title": "Entanglement cost is extensively nonadditive",
+    "authors": [
+      "Jinzhao Wang"
+    ],
+    "year": 2026,
+    "date": "2026-12-12",
+    "preprintYear": 2026,
+    "topics": [
+      "Quantum"
+    ],
+    "preprint": {
+      "name": "Hexagon",
+      "url": "https://hexagonmath.org/2612.01377v1",
+      "reportNumber": "hexagon:2612.01377v1",
+      "pdf": "2612.01377v1.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "journal": null,
+    "status": "Preprint",
+    "summary": "Shows that preparing two quantum states together can save nearly the entire entanglement cost of the less expensive state.",
+    "abstract": "The entanglement cost of a state is the asymptotic number of Bell pairs needed per copy to prepare it by local operations and classical communication. We show that preparing two states together can save almost the entire entanglement cost of the less expensive state. In our examples both costs grow linearly with the number of qubits. With classical communication in one direction, a single copy of the product can be prepared exactly for less than 6 + log₂ 3 ebits above the larger asymptotic cost. This gives nearly maximal savings even at zero error. With vanishing error, the excess can tend to zero while both costs diverge. We also construct states for which reading a local classical bit increases the cost in both outcomes. The increase can grow without bound even as a noisy measurement leaves both conditional states arbitrarily close to the input in trace distance.",
+    "links": [],
+    "featured": false
+  },
+  {
     "id": "2612.14552",
     "title": "Optimal compression for remote qubit gates",
     "authors": [
@@ -33,7 +137,10 @@
     ],
     "preprint": {
       "name": "Hexagon",
-      "url": "https://hexagonmath.org/2612.00345v2"
+      "url": "https://hexagonmath.org/2612.00345v2",
+      "reportNumber": "hexagon:2612.00345v2",
+      "pdf": "2612.00345v2.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "journal": null,
     "status": "Preprint",
@@ -44,7 +151,8 @@
         "url": "https://github.com/JWang226/Non-additivity-of-Classical-Capacities"
       }
     ],
-    "featured": true
+    "featured": true,
+    "abstract": "We construct a deterministic family of pairs of finite-dimensional quantum channels that apply random shifts and phase changes. Their joint classical capacity exceeds the sum of their individual capacities by a gap that grows linearly with both the input and the output qubit counts."
   },
   {
     "id": "2610.06741",
