@@ -29,9 +29,10 @@ assert(new Set(papers.map(p=>p.id)).size===papers.length,'Publication IDs must b
 for(const p of papers) {
   assert(p.title && p.authors.includes('Jinzhao Wang'),`Invalid publication: ${p.id}`);
   assert(Number.isInteger(p.year) && p.year>=2010 && p.year<=new Date().getUTCFullYear(),`Invalid year: ${p.id}`);
-  assert(p.arxiv || p.preprint?.url || p.journal?.url,`Paper needs a verified source: ${p.id}`);
+  assert(p.arxiv || p.preprint?.url || p.journal?.url || p.thesis?.url,`Paper needs a verified source: ${p.id}`);
+  if(p.thesis) assert(p.thesis.institution && p.thesis.number && p.thesis.url && p.date,`Missing thesis metadata: ${p.id}`);
   if(p.preprint) assert(p.preprint.name && p.preprint.url,`Preprint needs a repository name and URL: ${p.id}`);
-  for(const url of [p.arxiv,p.preprint?.url,p.journal?.url,p.projectWebsite,...p.links.map(l=>l.url)].filter(Boolean)) assert(new URL(url).protocol==='https:',`Use HTTPS: ${p.id}`);
+  for(const url of [p.arxiv,p.preprint?.url,p.journal?.url,p.thesis?.url,p.projectWebsite,...p.links.map(l=>l.url)].filter(Boolean)) assert(new URL(url).protocol==='https:',`Use HTTPS: ${p.id}`);
 }
 for(const route of ['index.html','research/index.html','publications/index.html','blog/index.html','cv/index.html','404.html']) assert(htmlByFile.has(path.join(root,route)),`Missing page: ${route}`);
 const home=htmlByFile.get(path.join(root,'index.html'));
@@ -41,9 +42,22 @@ const site=JSON.parse(await readFile('data/site.json','utf8'));
 const catalog=htmlByFile.get(path.join(root,'publications/index.html'));
 const sitemap=await readFile(path.join(root,'sitemap.xml'),'utf8');
 const escapeHTML = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-for (const p of papers.filter(p => p.preprint?.pdf)) {
-  const {pdf, reportNumber, license, name} = p.preprint;
-  assert(/^[\w.-]+\.pdf$/.test(pdf) && reportNumber && license && p.abstract, `Incomplete preprint: ${p.id}`);
+const pdfs = papers.filter(p => p.pdf);
+assert(new Set(pdfs.map(p => p.pdf)).size===pdfs.length, 'Publication PDF filenames must be unique');
+for (const p of pdfs) {
+  const article = catalog.split(`id="${p.id}"`)[1]?.split('</article>')[0];
+  const dir = p.preprint?.reportNumber ? `/publications/${p.id}/` : '/publications/';
+  assert(article?.includes(`href="${dir}${p.pdf}"`), `Missing PDF link in ${p.id}`);
+  const bytes = await readFile(path.join(root,dir,p.pdf));
+  assert(bytes.subarray(0,5).toString()==='%PDF-' && bytes.subarray(-1024).includes('%%EOF'), `Check PDF format: ${p.pdf}`);
+  assert(bytes.equals(await readFile(path.join('content/papers',p.pdf))), `PDF differs from original: ${p.pdf}`);
+  if (p.arxiv) assert(p.pdf.startsWith(p.id+'v'), `Wrong arXiv PDF: ${p.id}`);
+  if (p.thesis) assert(article.includes(`href="${p.thesis.url}"`), `Missing thesis record: ${p.id}`);
+}
+for (const p of papers.filter(p => p.preprint?.reportNumber)) {
+  const {pdf} = p;
+  const {reportNumber, license, name} = p.preprint;
+  assert(pdf && license && p.abstract, `Incomplete preprint: ${p.id}`);
   const route = `/publications/${p.id}/`;
   const url = site.url + route;
   const html = htmlByFile.get(path.join(root, route, 'index.html'));
@@ -57,9 +71,7 @@ for (const p of papers.filter(p => p.preprint?.pdf)) {
     title:p.title, publication_date:p.date.replaceAll('-','/'), technical_report_institution:name,
     technical_report_number:reportNumber, abstract_html_url:url, pdf_url:url+pdf
   })) assert.deepEqual(values(key), [escapeHTML(value)], `Check citation_${key} for ${p.id}`);
-  const bytes = await readFile(path.join(root,route,pdf));
-  assert(bytes.subarray(0,5).toString()==='%PDF-' && bytes.length < 5_000_000, `Check PDF format and size: ${pdf}`);
-  assert(bytes.equals(await readFile(path.join('content/papers',pdf))), `PDF differs from original: ${pdf}`);
+  assert((await stat(path.join(root,route,pdf))).size < 5_000_000, `Check Scholar PDF size: ${pdf}`);
 }
 assert(!/tel:|mailto:|Take-Home|residency interview|References</i.test(cv.replaceAll('mailto:'+site.email,'')),'Private CV details must not be published');
 const presentations=JSON.parse(await readFile('data/presentations.json','utf8'));
@@ -94,4 +106,4 @@ for(const t of talks) {
   }
 }
 if(errors.length) {console.error(errors.join('\n'));process.exit(1);}
-console.log(`Verified ${htmlFiles.length} HTML pages, all local links and anchors, ${papers.length} publication records, ${presentations.length} CV presentations, and recording-to-paper links.`);
+console.log(`Verified ${htmlFiles.length} HTML pages, all local links and anchors, ${papers.length} publication records, ${pdfs.length} PDFs, ${presentations.length} CV presentations, and recording-to-paper links.`);

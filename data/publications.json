@@ -15,9 +15,9 @@
       "name": "Hexagon",
       "url": "https://hexagonmath.org/2612.02176v1",
       "reportNumber": "hexagon:2612.02176v1",
-      "pdf": "2612.02176v1.pdf",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
+    "pdf": "2612.02176v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Shows that estimating a channel’s quantum, private or classical capacity to fixed accuracy is computationally equivalent to solving the halting problem.",
@@ -41,9 +41,9 @@
       "name": "Hexagon",
       "url": "https://hexagonmath.org/2612.01876v1",
       "reportNumber": "hexagon:2612.01876v1",
-      "pdf": "2612.01876v1.pdf",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
+    "pdf": "2612.01876v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Proves that no algorithm can decide in general whether a quantum channel has positive quantum capacity or positive private classical capacity.",
@@ -67,9 +67,9 @@
       "name": "Hexagon",
       "url": "https://hexagonmath.org/2612.01559v1",
       "reportNumber": "hexagon:2612.01559v1",
-      "pdf": "2612.01559v1.pdf",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
+    "pdf": "2612.01559v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Constructs channels for which entanglement offers no advantage through any prescribed number of uses, then yields an arbitrarily large gain per use at every longer blocklength.",
@@ -93,9 +93,9 @@
       "name": "Hexagon",
       "url": "https://hexagonmath.org/2612.01377v1",
       "reportNumber": "hexagon:2612.01377v1",
-      "pdf": "2612.01377v1.pdf",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
+    "pdf": "2612.01377v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Shows that preparing two quantum states together can save nearly the entire entanglement cost of the less expensive state.",
@@ -117,10 +117,16 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2612.14552",
+    "pdf": "2612.14552v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Determines the minimum leading-order communication cost for remotely applying an unknown qubit gate many times, with and without communication between queries.",
-    "links": [],
+    "links": [
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "featured": true
   },
   {
@@ -139,9 +145,9 @@
       "name": "Hexagon",
       "url": "https://hexagonmath.org/2612.00345v2",
       "reportNumber": "hexagon:2612.00345v2",
-      "pdf": "2612.00345v2.pdf",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
+    "pdf": "2612.00345v2.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Constructs pairs of quantum channels whose joint classical capacity exceeds the sum of their separate capacities by an amount that grows linearly with the number of qubits.",
@@ -169,6 +175,7 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2610.06741",
+    "pdf": "2610.06741v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Gives free entropy an operational meaning through the quantum memory required to describe many copies of a state with a known spectrum and an unknown eigenbasis.",
@@ -184,6 +191,10 @@
       {
         "label": "Waterloo 2025",
         "url": "https://www1.fields.utoronto.ca/talks/Free-entropy-and-quantum-minimum-description-length"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": true
@@ -203,6 +214,7 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2610.06742",
+    "pdf": "2610.06742v1.pdf",
     "projectWebsite": "https://wangjinzhao.com/Quantum-Minimum-Description-Length/",
     "journal": null,
     "status": "Preprint",
@@ -215,6 +227,10 @@
       {
         "label": "QIQG talk recording",
         "url": "https://pirsa.org/25060025"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": false
@@ -232,6 +248,7 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2609.35986",
+    "pdf": "2609.35986v1.pdf",
     "projectWebsite": "https://wangjinzhao.com/Cloning/",
     "journal": null,
     "status": "Preprint",
@@ -240,6 +257,10 @@
       {
         "label": "Lean certificate",
         "url": "https://github.com/JWang226/Cloning"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": false
@@ -257,6 +278,7 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2609.28635",
+    "pdf": "2609.28635v2.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Shows that regularized sandwiched Rényi divergences of finite-dimensional quantum channels converge to regularized relative entropy as the Rényi order approaches one.",
@@ -264,6 +286,10 @@
       {
         "label": "Lean certificate",
         "url": "https://github.com/JWang226/continuity-of-regularized-channel-renyi-divergence"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": true
@@ -280,6 +306,7 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2609.18222",
+    "pdf": "2609.18222v2.pdf",
     "projectWebsite": "https://wangjinzhao.com/Holevo-Additivity-Gap/",
     "journal": null,
     "status": "Preprint",
@@ -288,6 +315,10 @@
       {
         "label": "Lean certificate",
         "url": "https://github.com/JWang226/Holevo-Additivity-Gap"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": true
@@ -306,6 +337,7 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2509.13406",
+    "pdf": "2509.13406v2.pdf",
     "journal": {
       "name": "PRX Quantum",
       "url": "https://doi.org/10.1103/wt7l-6385"
@@ -320,6 +352,10 @@
       {
         "label": "Caltech seminar",
         "url": "https://www.caltech.edu/campus-life-events/calendar/high-energy-theory-seminar-810"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": true
@@ -339,10 +375,16 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2510.07418",
+    "pdf": "2510.07418v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Studies state merging with alpha-bits, a communication resource weaker than qubits, and explores implications for entanglement wedge reconstruction.",
-    "links": [],
+    "links": [
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "featured": false
   },
   {
@@ -360,6 +402,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2412.19885",
+    "pdf": "2412.19885v2.pdf",
     "journal": {
       "name": "SciPost Physics 19, 095",
       "url": "https://doi.org/10.21468/SciPostPhys.19.4.095"
@@ -388,6 +431,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2309.07436",
+    "pdf": "2309.07436v3.pdf",
     "journal": {
       "name": "Quantum 9, 1664",
       "url": "https://doi.org/10.22331/q-2025-03-20-1664"
@@ -414,6 +458,10 @@
       {
         "label": "OIST recording",
         "url": "https://vimeo.com/884661886"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": false
@@ -432,6 +480,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2405.13886",
+    "pdf": "2405.13886v2.pdf",
     "journal": {
       "name": "Quantum 8, 1564",
       "url": "https://doi.org/10.22331/q-2024-12-12-1564"
@@ -446,6 +495,10 @@
       {
         "label": "Purdue recording",
         "url": "https://www.youtube.com/watch?v=b14vcqFHVcU"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": false
@@ -463,6 +516,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2209.10546",
+    "pdf": "2209.10546v2.pdf",
     "journal": {
       "name": "Journal of High Energy Physics 10 (2023) 040",
       "url": "https://doi.org/10.1007/JHEP10(2023)040"
@@ -473,6 +527,43 @@
       {
         "label": "Talk recording",
         "url": "https://www.youtube.com/watch?v=hEerpPZ5tcg"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "eth-28268",
+    "title": "On the Information-Theoretic Aspects of Black Holes",
+    "authors": [
+      "Jinzhao Wang"
+    ],
+    "year": 2022,
+    "date": "2022-05-20",
+    "topics": [
+      "Quantum",
+      "Gravity"
+    ],
+    "thesis": {
+      "institution": "ETH Zurich",
+      "number": "28268",
+      "url": "https://www.research-collection.ethz.ch/items/8ac0bda7-8c23-4c6e-92e4-62c55fa589cd"
+    },
+    "pdf": "eth-28268.pdf",
+    "journal": null,
+    "status": "Doctoral thesis",
+    "summary": "Uses the quantum de Finetti theorem and one-shot entropies to study the entropy of Hawking radiation and the reconstruction of the black hole interior.",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.3929/ethz-b-000548584"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": false
@@ -490,6 +581,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2105.05892",
+    "pdf": "2105.05892v5.pdf",
     "journal": {
       "name": "Quantum 6, 655",
       "url": "https://doi.org/10.22331/q-2022-02-16-655"
@@ -504,6 +596,10 @@
       {
         "label": "Urbino recording",
         "url": "https://www.youtube.com/watch?v=fWzpahRtq1w"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": false
@@ -521,13 +617,19 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/2009.14197",
+    "pdf": "2009.14197v2.pdf",
     "journal": {
       "name": "Journal of Mathematical Physics 63, 052203",
       "url": "https://doi.org/10.1063/5.0058984"
     },
     "status": "Published",
     "summary": "Provides a unified treatment of equality in the data processing inequality for sandwiched Rényi divergence, including its connection to Petz recovery.",
-    "links": [],
+    "links": [
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "featured": false
   },
   {
@@ -544,6 +646,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2110.14653",
+    "pdf": "2110.14653v2.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Interprets replica-trick radiation entropy through the quantum de Finetti theorem, relating replica wormholes to correlations and conditional information.",
@@ -567,6 +670,10 @@
       {
         "label": "Coauthor talk · Renato Renner",
         "url": "https://www.youtube.com/watch?v=TqgA9YtIGAY"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "featured": false
@@ -584,13 +691,19 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2012.06212",
+    "pdf": "2012.06212v2.pdf",
     "journal": {
       "name": "Classical and Quantum Gravity 38, 085004",
       "url": "https://doi.org/10.1088/1361-6382/abe957"
     },
     "status": "Published",
     "summary": "Examines horizon entropy in causal set theory and tests which discrete constructions recover a local horizon area in the continuum limit.",
-    "links": [],
+    "links": [
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "featured": false
   },
   {
@@ -606,6 +719,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2007.13192",
+    "pdf": "2007.13192v2.pdf",
     "journal": {
       "name": "Classical and Quantum Gravity 38, 015010",
       "url": "https://doi.org/10.1088/1361-6382/abc274"
@@ -628,6 +742,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2007.00030",
+    "pdf": "2007.00030v1.pdf",
     "journal": {
       "name": "Physical Review D 102, 066009",
       "url": "https://doi.org/10.1103/PhysRevD.102.066009"
@@ -662,6 +777,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/2001.08485",
+    "pdf": "2001.08485v1.pdf",
     "journal": {
       "name": "Classical and Quantum Gravity 37, 085004",
       "url": "https://doi.org/10.1088/1361-6382/ab719d"
@@ -683,6 +799,7 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/1909.11973",
+    "pdf": "1909.11973v1.pdf",
     "journal": null,
     "status": "Preprint",
     "summary": "Studies the local content of gravitational energy through higher-dimensional quasilocal masses and identifies a common vacuum quantity in their small-sphere limits.",
@@ -701,9 +818,11 @@
       "Gravity"
     ],
     "arxiv": "https://arxiv.org/abs/1904.01034",
+    "pdf": "1904.01034v2.pdf",
     "journal": {
       "name": "Physical Review D 100, 064020",
-      "url": "https://doi.org/10.1103/PhysRevD.100.064020"
+      "url": "https://doi.org/10.1103/PhysRevD.100.064020",
+      "copyright": "© 2019 American Physical Society"
     },
     "status": "Published",
     "summary": "Computes geometric properties of three constructions of small causal diamonds, providing curvature expansions useful in general relativity and quantum gravity.",
@@ -724,9 +843,11 @@
       "Quantum"
     ],
     "arxiv": "https://arxiv.org/abs/1808.09988",
+    "pdf": "1808.09988v1.pdf",
     "journal": {
       "name": "Physical Review Letters 122, 190401",
-      "url": "https://doi.org/10.1103/PhysRevLett.122.190401"
+      "url": "https://doi.org/10.1103/PhysRevLett.122.190401",
+      "copyright": "© 2019 American Physical Society"
     },
     "status": "Published",
     "summary": "Develops efficiently computable confidence regions for quantum state tomography, giving reconstructed states rigorous statistical error bars.",
@@ -745,6 +866,7 @@
     "topics": [],
     "area": "Algorithms & language",
     "arxiv": "https://arxiv.org/abs/1602.08742",
+    "pdf": "1602.08742v3.pdf",
     "journal": {
       "name": "PLOS ONE 11(10), e0163623",
       "url": "https://doi.org/10.1371/journal.pone.0163623"

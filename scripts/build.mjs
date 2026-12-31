@@ -11,9 +11,10 @@ const networkVersion = createHash('sha256').update(await readFile('assets/neural
 const blochVersion = createHash('sha256').update(await readFile('assets/bloch-drift.js')).digest('hex').slice(0, 10);
 const scriptVersion = createHash('sha256').update(await readFile('assets/site.js')).digest('hex').slice(0, 10);
 const publications = (await json('data/publications.json', [])).sort((a,b) => b.year - a.year || (b.date || '').localeCompare(a.date || ''));
-const hostedPapers = publications.filter(p => p.preprint?.pdf);
+const hasPaperPage = p => Boolean(p.preprint?.reportNumber);
+const hostedPapers = publications.filter(hasPaperPage);
 const paperRoute = p => `/publications/${p.id}/`;
-const paperPdf = p => paperRoute(p) + p.preprint.pdf;
+const paperPdf = p => (hasPaperPage(p) ? paperRoute(p) : '/publications/') + p.pdf;
 const talks = await json('data/talks.json', []);
 const presentations = (await json('data/presentations.json', [])).sort((a,b) => b.year - a.year || b.month - a.month);
 const talkByUrl = new Map(talks.map(t => [t.url,t]));
@@ -141,7 +142,8 @@ function shell(title, current, body, description = site.description, route = '/'
 
 function paperLinks(p) {
   const all = [];
-  if (p.preprint?.pdf) all.push({label:'PDF',url:paperPdf(p)});
+  if (p.pdf) all.push({label:'PDF',url:paperPdf(p)});
+  if (p.thesis) all.push({label:p.thesis.institution,url:p.thesis.url});
   if (p.arxiv) all.push({label:'arXiv',url:p.arxiv});
   if (p.preprint) all.push({label:p.preprint.name,url:p.preprint.url});
   if (p.journal?.url) all.push({label:'Journal',url:p.journal.url});
@@ -156,8 +158,11 @@ function paperLinks(p) {
   return `<div class="paper-links">${[...new Map(all.map(l=>[l.url,l])).values()].map(l=>link(l.label,l.url)).join('')}</div>`;
 }
 function paper(p) {
-  const paperUrl = p.preprint?.pdf ? paperRoute(p) : p.arxiv || p.preprint?.url || p.journal?.url || '#' + p.id;
-  return `<article class="paper" id="${esc(p.id)}" data-publication data-topics="${esc((p.topics||[]).join('|'))}"><div class="paper-topline">${(p.topics||[]).map(t=>`<span>${esc(t)}</span>`).join('')}<span>${esc(p.journal ? p.journal.name + (p.status === 'Accepted' ? ' · Accepted' : '') : (p.status || 'Preprint'))}</span></div><h3><a href="${esc(paperUrl)}">${esc(p.title)}</a></h3><p class="authors">${(p.authors||[]).map(a=>a==='Jinzhao Wang'?'<strong>Jinzhao Wang</strong>':esc(a)).join(', ')}</p>${p.summary?`<p class="paper-summary">${esc(p.summary)}</p>`:''}${paperLinks(p)}</article>`;
+  const paperUrl = hasPaperPage(p) ? paperRoute(p) : p.arxiv || p.thesis?.url || p.preprint?.url || p.journal?.url || '#' + p.id;
+  const status = p.thesis ? `${p.status} · ${p.thesis.institution} No. ${p.thesis.number}`
+    : p.journal ? p.journal.name + (p.status === 'Accepted' ? ' · Accepted' : '') : (p.status || 'Preprint');
+  const notice = p.journal?.copyright ? `<p class="eyebrow">Journal article ${esc(p.journal.copyright)}</p>` : '';
+  return `<article class="paper" id="${esc(p.id)}" data-publication data-topics="${esc((p.topics||[]).join('|'))}"><div class="paper-topline">${(p.topics||[]).map(t=>`<span>${esc(t)}</span>`).join('')}<span>${esc(status)}</span></div><h3><a href="${esc(paperUrl)}">${esc(p.title)}</a></h3><p class="authors">${(p.authors||[]).map(a=>a==='Jinzhao Wang'?'<strong>Jinzhao Wang</strong>':esc(a)).join(', ')}</p>${p.summary?`<p class="paper-summary">${esc(p.summary)}</p>`:''}${paperLinks(p)}${notice}</article>`;
 }
 
 function paperPage(p) {
@@ -300,7 +305,7 @@ const research = `
   <div class="research-end"><a class="text-link" href="/publications/">All publications</a></div>`;
 
 const years=[...new Set(publications.map(p=>p.year))];
-const publicationPage = `<div class="wrap">${pageHeading('Publications')}<div class="publication-toolbar"><div class="filters" role="group" aria-label="Filter publications by research area">${['All',...topics].map(t=>`<button data-topic-filter="${t}" aria-pressed="${t==='All'}">${esc(t==='All'?'All research':t)}</button>`).join('')}</div><label class="search-label"><span class="sr-only">Search publications by title, author, or keyword</span><span aria-hidden="true">⌕</span><input id="publication-search" type="search" placeholder="Search papers…" autocomplete="off"></label></div><div class="publication-meta"><p id="results-count" aria-live="polite">${publications.length} publications</p><div class="publication-profile-links">${link('Google Scholar',site.scholar)}${link('arXiv',site.arxiv)}</div></div><div class="publication-list">${years.map(year=>`<section class="year-group" data-year-group aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><div>${publications.filter(p=>p.year===year).map(p=>paper(p)).join('')}</div></section>`).join('')}</div><div id="no-results" class="empty-state" hidden><h2>No matching papers.</h2><p>Try another title, author, or research area.</p><button class="button" data-clear-search>Clear filters</button></div><p class="source-note">Preprints are labeled. Journal, conference, and recording links are included where available.</p></div>`;
+const publicationPage = `<div class="wrap">${pageHeading('Publications')}<div class="publication-toolbar"><div class="filters" role="group" aria-label="Filter publications by research area">${['All',...topics].map(t=>`<button data-topic-filter="${t}" aria-pressed="${t==='All'}">${esc(t==='All'?'All research':t)}</button>`).join('')}</div><label class="search-label"><span class="sr-only">Search publications by title, author, or keyword</span><span aria-hidden="true">⌕</span><input id="publication-search" type="search" placeholder="Search papers…" autocomplete="off"></label></div><div class="publication-meta"><p id="results-count" aria-live="polite">${publications.length} publications</p><div class="publication-profile-links">${link('Google Scholar',site.scholar)}${link('arXiv',site.arxiv)}</div></div><div class="publication-list">${years.map(year=>`<section class="year-group" data-year-group aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><div>${publications.filter(p=>p.year===year).map(p=>paper(p)).join('')}</div></section>`).join('')}</div><div id="no-results" class="empty-state" hidden><h2>No matching papers.</h2><p>Try another title, author, or research area.</p><button class="button" data-clear-search>Clear filters</button></div><p class="source-note">PDFs are the arXiv or Hexagon manuscripts and the doctoral thesis from ETH Zurich. Journal links lead to the published versions.</p></div>`;
 
 const localPosts=[];
 for(const file of (await readdir('content/blog')).filter(f=>f.endsWith('.md'))) {
@@ -335,7 +340,10 @@ await output('research/index.html',shell('Research','Research',research,undefine
 await output('publications/index.html',shell('Publications','Publications',publicationPage,undefined,'/publications/'));
 for (const p of hostedPapers) {
   await output(`publications/${p.id}/index.html`, paperPage(p));
-  await cp(path.join('content/papers', p.preprint.pdf), path.join('dist', paperPdf(p)));
+}
+for (const p of publications.filter(p => p.pdf)) {
+  if (!/^[\w.-]+\.pdf$/.test(p.pdf)) throw new Error(`Invalid PDF filename for ${p.id}`);
+  await cp(path.join('content/papers', p.pdf), path.join('dist', paperPdf(p)));
 }
 await output('blog/index.html',shell('Blog','Blog',blog,undefined,'/blog/'));
 await output('cv/index.html',shell('CV','CV',cv,undefined,'/cv/'));
